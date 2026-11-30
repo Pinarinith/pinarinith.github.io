@@ -73,7 +73,7 @@
 
   async function renderArticle() {
     const slug = new URLSearchParams(location.search).get("article") || "";
-    const missing = zh ? "未找到已发布的文章。" : "This essay has not been published.";
+    const missing = zh ? "未找到已发布的思考随笔。" : "This essay has not been published.";
     if (!slugPattern.test(slug)) { article.textContent = missing; return; }
     for (const switcher of document.querySelectorAll("[hreflang][href]")) {
       const url = new URL(switcher.href, document.baseURI);
@@ -106,8 +106,8 @@
   }
 
   function showUnavailable(target) {
-    const text = node("p", zh ? "暂时无法读取文章。 " : "Essays are temporarily unavailable. ");
-    const link = node("a", zh ? "在 GitHub 查看已发布文章" : "Read published essays on GitHub");
+    const text = node("p", zh ? "暂时无法读取思考随笔。 " : "Essays are temporarily unavailable. ");
+    const link = node("a", zh ? "在 GitHub 查看已发布的思考随笔" : "Read published essays on GitHub");
     link.href = releasesPage;
     text.append(link);
     target.replaceChildren(text);
