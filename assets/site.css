@@ -184,35 +184,20 @@ a:hover { text-decoration-thickness: 2px; }
 .home-activities li + li { margin-top: 0.35rem; }
 .home-activities li::marker { color: var(--home-muted); }
 .personal-content > p { margin: 0.05rem 0 1rem; }
-.home-gallery {
+.home-gallery, .photography-grid {
   display: grid;
-  gap: 0.65rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.home-gallery img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-.swimming-photo { margin: 0.65rem 0 1.8rem; }
-.swimming-photo figcaption { margin-top: 0.4rem; color: var(--home-muted); font-size: 0.94rem; }
-#photography-title { font: 600 1.18rem/1.45 var(--home-display); margin: 0 0 0.75rem; }
-.photography-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
   align-items: center;
 }
-.photography-grid a:last-child { grid-column: 2; grid-row: 1 / span 2; }
-.swimming-photo a, .photography-grid a { display: block; }
-.swimming-photo img, .photography-grid img { display: block; width: 100%; height: auto; }
-@media (max-width: 37rem) {
-  .photography-grid { grid-template-columns: 1fr; }
-  .photography-grid a:last-child { grid-column: auto; grid-row: auto; }
+.home-gallery { grid-template-columns: 0.75fr 0.75fr 1.777fr; }
+.photography-grid { grid-template-columns: 1.5fr 1.5fr 0.75fr; }
+.home-gallery a, .photography-grid a { display: block; min-width: 0; }
+.home-gallery img, .photography-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
+#photography-title { font: 600 1.18rem/1.45 var(--home-display); margin: 1.75rem 0 0.75rem; }
 
 @media (max-width: 48rem) {
   .academic-home { width: min(100% - 2.5rem, 62rem); }
@@ -237,5 +222,7 @@ a:hover { text-decoration-thickness: 2px; }
   .home-section { display: block; padding: 1.65rem 0 1.9rem; }
   .home-section > h2 { font-size: 1.45rem; margin-bottom: 0.95rem; }
   .home-research-copy h3 { font-size: 1.22rem; }
-  .home-gallery { gap: 0.4rem; }
+  .home-gallery, .photography-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  .home-gallery a:last-child { grid-column: 1 / -1; }
+  .photography-grid a:last-child { grid-column: 2; grid-row: 1 / span 2; }
 }
